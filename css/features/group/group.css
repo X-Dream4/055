@@ -1,0 +1,237 @@
+/* 文件: css/features/group/group.css */
+/* 描述: 包含所有群聊功能相关的界面样式。 */
+
+/* --- Coze/Group列表中的群聊项样式 --- */
+.chat-list-item.group-chat .chat-list-avatar-wrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    margin-right: 15px;
+}
+.stacked-avatars {
+    display: inline-block; /* for alignment */
+    border: 1px solid rgba(0,0,0,0.05);
+    background-clip: padding-box;
+}
+
+/* --- 创建群聊弹窗 --- */
+.group-creation-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 90%;
+    max-width: 450px;
+    background: var(--light-blue-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 1011;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity .2s ease-out, transform .2s ease-out;
+    pointer-events: none;
+}
+.group-creation-modal.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+.group-modal-info {
+    padding: 30px;
+    text-align: center;
+    opacity: 0.8;
+}
+#group-member-selection-container {
+    padding: 20px;
+    max-height: 50vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 15px;
+}
+.group-member-select-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+.group-member-select-item input[type="checkbox"] {
+    display: none; /* Hide the actual checkbox */
+}
+.group-member-select-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+.group-member-select-item .member-name {
+    font-size: 0.8rem;
+    text-align: center;
+}
+.checkbox-indicator {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+.group-member-select-item input:checked ~ .checkbox-indicator {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+.group-member-select-item input:checked ~ .checkbox-indicator::after {
+    content: '✔';
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+}
+
+/* --- 群聊设置界面 --- */
+#group-settings-screen .content {
+    padding-bottom: 20px;
+}
+#group-settings-screen .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+#group-settings-screen h4 {
+    font-size: 1rem;
+    color: var(--light-blue-text);
+    opacity: .8;
+}
+.group-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--capsule-bg);
+    padding: 15px;
+    border-radius: 20px;
+}
+.group-name-large {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* 群成员网格 */
+.group-member-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    background: var(--capsule-bg);
+    padding: 15px;
+    border-radius: 20px;
+}
+.group-member-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+}
+.group-member-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.group-member-item .member-name {
+    font-size: 0.75rem;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.group-member-item.action-item .icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px dashed rgba(58, 95, 130, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: rgba(58, 95, 130, 0.6);
+    font-weight: 300;
+}
+
+/* 设置列表条目 */
+#group-settings-screen .settings-list-item {
+    background: var(--capsule-bg);
+    padding: 18px 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+#group-settings-screen .settings-list-item span {
+    font-size: 1rem;
+    font-weight: 500;
+}
+#group-settings-screen .settings-list-item .value {
+    opacity: 0.6;
+}
+#group-settings-screen .settings-list-item .inline-input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--light-blue-text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: right;
+    width: 80px;
+    opacity: 0.8;
+}
+#group-settings-screen .settings-list-item .inline-input[type=number] {
+    -moz-appearance: textfield;
+}
+#group-settings-screen .settings-list-item .inline-input::-webkit-outer-spin-button,
+#group-settings-screen .settings-list-item .inline-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* --- 群聊界面特殊样式 --- */
+/* 群聊角色名称 */
+.message.assistant .group-member-name {
+    font-size: 0.8em;
+    margin-bottom: 4px;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+}
+.message.assistant .group-member-title {
+    font-size: 0.9em;
+    color: #fff;
+    background: #aaa;
+    padding: 1px 5px;
+    border-radius: 5px;
+    margin-right: 6px;
+    font-weight: 500;
+}
+
+/* 群聊设置按钮 */
+.header-icon-btn.group-settings-btn {
+    padding: 0;
+}
+.header-icon-btn.group-settings-btn svg {
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
